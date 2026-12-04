@@ -1,12 +1,12 @@
 {
   "name": "@bemedev/react-sync",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sync better in react",
   "keywords": [
-    "state",
+    "hook",
     "library",
     "react",
-    "hook",
+    "state",
     "store"
   ],
   "author": {
@@ -38,7 +38,6 @@
   ],
   "type": "module",
   "main": "lib/index.js",
-  "module": "lib/index.js",
   "types": "lib/index.d.ts",
   "scripts": {
     "p-q": "pretty-quick",
@@ -51,23 +50,17 @@
     "test:only": "vp run test",
     "test:watch": "vp test"
   },
+  "devDependencies": {
+    "@bemedev/dev-utils": "catalog:",
+    "@size-limit/file": "catalog:",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "size-limit": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
   "peerDependencies": {
     "@types/react": "catalog:",
     "react": "catalog:"
-  },
-  "devDependencies": {
-    "@bemedev/dev-utils": "catalog:",
-    "@bemedev/x-matches": "catalog:",
-    "@size-limit/file": "catalog:",
-    "@testing-library/react": "catalog:",
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
-    "jsdom": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "size-limit": "catalog:",
-    "typescript": "catalog:",
-    "vite-plus": "catalog:",
-    "xstate": "catalog:"
   }
 }

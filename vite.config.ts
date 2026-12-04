@@ -189,8 +189,8 @@ export default defineConfig({
             '**/vitest.setup.ts',
             '**/vite.config.ts',
             'packages/__tests__/*/src/**/*.ts',
-            'packages/core/src/**/*.ts',
-            'packages/core/vite.config.ts',
+            'packages/react-sync/src/**/*.ts',
+            'packages/react-sync/vite.config.ts',
             ...common_ignore_reverse,
           ],
 
@@ -236,6 +236,7 @@ export default defineConfig({
 
     coverage: {
       enabled: true,
+      allowExternal: true,
       reportsDirectory: '.coverage',
       provider: 'v8',
       exclude: [
@@ -262,7 +263,7 @@ export default defineConfig({
 
     projects: [
       'packages/__tests__/project1/vite.config.ts',
-      'packages/core/vite.config.ts',
+      'packages/react-sync/vite.config.ts',
     ],
   },
 });

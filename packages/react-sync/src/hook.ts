@@ -6,12 +6,13 @@ import {
   useSyncExternalStore,
 } from 'react';
 
-/* v8 ignore next 5 */
+/* v8 ignore start */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function is(x: any, y: any) {
   // eslint-disable-line no-self-compare
   return (x === y && (x !== 0 || 1 / x === 1 / y)) || (x !== x && y !== y);
 }
+/* v8 ignore stop */
 
 /* v8 ignore next 2 */
 const objectIs: (x: any, y: any) => boolean =

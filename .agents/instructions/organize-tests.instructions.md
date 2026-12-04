@@ -63,8 +63,10 @@ describe('#02 => with a sync callback', () => {
     scheduler.start(counter.task);
   });
 
-  test('#02 => status is "available"', () =>
-    expect(scheduler.status).toBe('available'));
+  test('#02 => status is "available"', () => {
+    expect(scheduler.status).toBe('available');
+  });
+
   test('#03 => counter.count is 1', () => expect(counter.count).toBe(1));
   test('#04 => performeds is 1', () => expect(scheduler.performeds).toBe(1));
 
@@ -73,8 +75,10 @@ describe('#02 => with a sync callback', () => {
       scheduler.start(counter.task);
     });
 
-    test('#02 => status remains "available"', () =>
-      expect(scheduler.status).toBe('available'));
+    test('#02 => status remains "available"', () => {
+      expect(scheduler.status).toBe('available');
+    });
+
     test('#03 => counter.count is still 1', () => expect(counter.count).toBe(1));
     test('#04 => performeds is still 1', () => expect(scheduler.performeds).toBe(1));
   });
@@ -150,40 +154,41 @@ test('#01 => with null returns false', () => expect(isFnMap(null)).toBe(false));
 
 ## 3. Blank-line rules between tests
 
-The project uses **`printWidth: 75`** (`.prettierrc.yml`).
+The single-line / multi-line threshold is the `printWidth` of the repository root
+configuration:
+
+- **Monorepo:** the root `vite.config.ts` → `fmt.printWidth`.
+- **Standalone package:** the local `vite.config.ts`, or `.prettierrc.yml` →
+  `printWidth`.
+- **Fallback** when nothing is configured: `80`.
 
 A test is considered **single-line** only when the entire `test(…)` call — including
-the inline arrow body — fits within **75 characters**. If the total length exceeds 75
-chars, Prettier will break the arrow onto the next line, making it a multi-line test.
+the inline arrow body — fits within that `printWidth` (indentation included). If the
+call is longer, it **must** use the block form `() => { … }`.
 
 Rules:
 
-- **Two consecutive tests that are both single-line (≤ 75 chars) → no blank line
-  between them.**
+- **Two consecutive tests that are both single-line → no blank line between them.**
 - **In all other cases → exactly one blank line between tests.**
 
 ### How to check
 
-Count the characters of the whole `test(…)` call on one line. If it is ≤ 75 →
-single-line, no blank line needed between it and its neighbour (when that neighbour
-is also single-line). If it is > 75 → multi-line; always put a blank line before and
-after it.
+Count the characters of the `test(…)` call written on one line, including the
+indentation. If it is `<= printWidth` → keep it single-line (`() => fn` or
+`() => expect(…)`). If it is `> printWidth` → use the block form (`() => { … }`) and
+put a blank line before and after it.
 
-### ✅ Short tests (≤ 75 chars) — no blank line
+### ✅ Short tests (fit within `printWidth`) — no blank line
 
 ```ts
-// 56 chars — single-line ✓
 test('#01 => is defined', () => expect(scheduler).toBeDefined());
-// 58 chars — single-line ✓
 test('#02 => performeds is 0', () => expect(scheduler.performeds).toBe(0));
 ```
 
-### ✅ Tests that exceed 75 chars — Prettier wraps, treat as multi-line
+### ✅ Tests longer than `printWidth` — block form, one blank line
 
 ```ts
-// 79 chars on one line → Prettier wraps → blank line required
 test('#01 => status is "available"', () => {
-  // And no need direct return, make it multi-line for readability
   expect(scheduler.status).toBe('available');
 });
 
@@ -209,7 +214,7 @@ test('#02 => performeds is 0 after start', () => {
 ### ✅ Mixed — apply the rule per consecutive pair
 
 ```ts
-// Both ≤ 75 chars → no blank line between them
+// Both fit within printWidth → no blank line between them
 test('#01 => is an object', () => expect(typeof scheduler).toBe('object'));
 test('#02 => is defined', () => expect(scheduler).toBeDefined());
 
@@ -284,16 +289,17 @@ describe('#01 => createScheduler', () => {
     test('#02 => is defined', () => expect(scheduler).toBeDefined());
   });
 
-  test('#02 => initial status is "idle"', () =>
-    expect(scheduler.status).toBe('idle'));
+  test('#02 => initial status is "idle"', () => {
+    expect(scheduler.status).toBe('idle');
+  });
+
   test('#03 => initial performeds is 0', () => expect(scheduler.performeds).toBe(0));
 });
 ```
 
-> The two single-line tests `#02` and `#03` have no blank line between them because
-> each fits on one line.  
-> A blank line separates the `describe` block from the pair below it because the
-> `describe` spans multiple lines.
+> The multi-line `describe` block and the multi-line `#02` test each require a blank
+> line before and after them. `#03` is single-line, so no extra blank line follows
+> it.
 
 ---
 
@@ -352,12 +358,16 @@ Use these scripts to audit a test file before and after editing.
 
 ### 8.1 Measure inline length of every test candidate
 
-Populate the `tests` list in `.github/skills/analyze_tests/analyze_tests.py` with the
+Populate the `tests` list in `.agents/skills/analyze-tests/analyze_tests.py` with the
 candidate inline forms, then run:
 
 ```bash
-python3 .github/skills/analyze_tests/analyze_tests.py
+python3 .agents/skills/analyze-tests/analyze_tests.py
 ```
+
+The script derives its threshold from the repository root configuration
+(`fmt.printWidth` in the root `vite.config.ts`, or `printWidth` in
+`.prettierrc.yml`), falling back to `80`.
 
 | Mark     | Format to use                                                          |
 | -------- | ---------------------------------------------------------------------- |
@@ -367,7 +377,7 @@ python3 .github/skills/analyze_tests/analyze_tests.py
 ### 8.2 Detect spacing violations automatically
 
 ```bash
-node .github/skills/check_spacing/check_spacing.mjs <path/to/file.test.ts>
+node .agents/skills/check-spacing/check_spacing.mjs <path/to/file.test.ts>
 ```
 
 Fix every reported violation, then re-run until the output is

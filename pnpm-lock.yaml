@@ -186,9 +186,6 @@ catalogs:
     '@bemedev/dev-utils':
       specifier: ^1.6.2
       version: 1.6.2
-    '@bemedev/x-matches':
-      specifier: ^0.0.3
-      version: 0.0.3
     '@size-limit/file':
       specifier: ^14.3.0
       version: 14.3.0
@@ -252,9 +249,6 @@ catalogs:
     vitest:
       specifier: 5.1.2
       version: 5.1.2
-    xstate:
-      specifier: 5.33.4
-      version: 5.33.4
 
 overrides:
   typescript: ^7.0.2
@@ -322,25 +316,7 @@ importers:
         version: 1.6.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(tsx@4.23.15)(typescript@7.0.2))(esbuild@0.28.2)(jsdom@31.0.1)(rolldown@1.4.0)(rollup@4.69.3)(tsx@4.23.15)(typescript@7.0.2)(vitest@5.1.2)
       '@bemedev/react-sync':
         specifier: workspace:^
-        version: link:../../core
-      typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
-      vite-plus:
-        specifier: 'catalog:'
-        version: 1.9.0(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jsdom@31.0.1)(tsx@4.23.15)(typescript@7.0.2)
-
-  packages/core:
-    devDependencies:
-      '@bemedev/dev-utils':
-        specifier: 'catalog:'
-        version: 1.6.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(tsx@4.23.15)(typescript@7.0.2))(esbuild@0.28.2)(jsdom@31.0.1)(rolldown@1.4.0)(rollup@4.69.3)(tsx@4.23.15)(typescript@7.0.2)(vitest@5.1.2)
-      '@bemedev/x-matches':
-        specifier: 'catalog:'
-        version: 0.0.3
-      '@size-limit/file':
-        specifier: 'catalog:'
-        version: 14.3.0(size-limit@14.3.0)
+        version: link:../../react-sync
       '@testing-library/react':
         specifier: 'catalog:'
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -359,6 +335,27 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.9.0(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jsdom@31.0.1)(tsx@4.23.15)(typescript@7.0.2)
+
+  packages/react-sync:
+    devDependencies:
+      '@bemedev/dev-utils':
+        specifier: 'catalog:'
+        version: 1.6.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(tsx@4.23.15)(typescript@7.0.2))(esbuild@0.28.2)(jsdom@31.0.1)(rolldown@1.4.0)(rollup@4.69.3)(tsx@4.23.15)(typescript@7.0.2)(vitest@5.1.2)
+      '@size-limit/file':
+        specifier: 'catalog:'
+        version: 14.3.0(size-limit@14.3.0)
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       size-limit:
         specifier: 'catalog:'
         version: 14.3.0
@@ -368,9 +365,6 @@ importers:
       vite-plus:
         specifier: 'catalog:'
         version: 1.9.0(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jsdom@31.0.1)(tsx@4.23.15)(typescript@7.0.2)
-      xstate:
-        specifier: 'catalog:'
-        version: 5.33.4
 
 packages:
 
@@ -407,10 +401,6 @@ packages:
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
 
-  '@bemedev/decompose@0.1.6':
-    resolution: {integrity: sha512-l2hxdLELzOQNEzdic5kwN3issGGbAGDI84qvUIGy4+LZES8sARYoklBSUay5x0rn4ZogsmlNdYHSZ4w9IRhZOQ==}
-    engines: {node: '>=12'}
-
   '@bemedev/dev-utils@1.6.2':
     resolution: {integrity: sha512-njom6IeU1Llc4ujW2E/hT6qy/gd4mAgmhNkmciGxSkBo8/g8TcxN+i4R50a3ABpoKDCiC+s8pHStQf0mcm4Emw==}
     engines: {node: '>=24'}
@@ -418,10 +408,6 @@ packages:
     peerDependencies:
       rolldown: ^1.3.2
       vitest: 5.1.0
-
-  '@bemedev/x-matches@0.0.3':
-    resolution: {integrity: sha512-HdFJrJPG4WKrskoeHvOqqjyep1PeqVgw33BZ2iDXCKtFQOFzrFkbiRP/ksFmw3IFTNFbXDUq88xiinVWz9QeoQ==}
-    engines: {node: '>=12'}
 
   '@blakeembrey/deque@1.0.5':
     resolution: {integrity: sha512-6xnwtvp9DY1EINIKdTfvfeAtCYw4OqBZJhtiqkT3ivjnEfa25VQ3TsKvaFfKm8MyGIEfE95qLe+bNEt3nB0Ylg==}
@@ -1886,8 +1872,8 @@ packages:
     resolution: {integrity: sha512-ts6Wi+2j3jQjqi70w5AlN8DFnkSwC+MqmxEzdEALB2qXZYV3X/b1CTfgPLGJNMeAWxdPfU8FO1ms3NUfaHCPYg==}
     engines: {node: '>=10'}
 
-  get-tsconfig@4.14.3:
-    resolution: {integrity: sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==}
+  get-tsconfig@4.14.4:
+    resolution: {integrity: sha512-4Iu8LtDLsJIvPG4IjvRK55uGLRk1AxQnGkdGI7IOUDIPqgrJ9ng6lNg3vd6536/i/SqNFIyzPxWge/VRshtSxg==}
 
   glob-parent@5.1.2:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
@@ -2579,9 +2565,6 @@ packages:
   xmlchars@2.2.0:
     resolution: {integrity: sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==}
 
-  xstate@5.33.4:
-    resolution: {integrity: sha512-eGNMu3BNqU0Z85P+ouYG5OCZqIABU+QsW6vUieFt9p9gOGs3C+BL10Exg7XdRPSXPQKlP6XoYpYf93r9VmW8mQ==}
-
   yuku@0.29.0:
     resolution: {integrity: sha512-OH6BnKyiWne+Wl66epz46J1+QfmX1MGu238R/NUsMqsLA06xz2XiaTnFpa93w2y/iT7m39Z3nntSPCbMIH53Iw==}
     engines: {node: '>=16.4.0'}
@@ -2620,8 +2603,6 @@ snapshots:
       '@babel/helper-validator-identifier': 7.29.17
 
   '@bcoe/v8-coverage@1.0.2': {}
-
-  '@bemedev/decompose@0.1.6': {}
 
   '@bemedev/dev-utils@1.6.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsrs@7.1.0-beta.tsrs7)(tsx@4.23.15)(typescript@7.0.2))(esbuild@0.28.2)(jsdom@31.0.1)(rolldown@1.4.0)(rollup@4.69.3)(tsx@4.23.15)(typescript@7.0.2)(vitest@5.1.2)':
     dependencies:
@@ -2681,10 +2662,6 @@ snapshots:
       - vite
       - vue-tsc
       - yaml
-
-  '@bemedev/x-matches@0.0.3':
-    dependencies:
-      '@bemedev/decompose': 0.1.6
 
   '@blakeembrey/deque@1.0.5': {}
 
@@ -3616,7 +3593,7 @@ snapshots:
 
   get-stream@6.0.1: {}
 
-  get-tsconfig@4.14.3:
+  get-tsconfig@4.14.4:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
@@ -4163,7 +4140,7 @@ snapshots:
     dependencies:
       chokidar: 3.6.0
       commander: 9.5.0
-      get-tsconfig: 4.14.3
+      get-tsconfig: 4.14.4
       globby: 11.1.0
       mylas: 2.1.14
       normalize-path: 3.0.0
@@ -4335,8 +4312,6 @@ snapshots:
   xml-name-validator@5.0.0: {}
 
   xmlchars@2.2.0: {}
-
-  xstate@5.33.4: {}
 
   yuku@0.29.0:
     optionalDependencies:

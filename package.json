@@ -1,6 +1,6 @@
 {
   "name": "@bemedev/react-sync-monorepo",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Monorepo workspace for @bemedev/react-sync",
   "license": "MIT",

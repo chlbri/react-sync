@@ -13,15 +13,19 @@ formatted as a **single-line** or **multi-line** test.
 
 ## Usage
 
-1. Open `.github/skills/analyze_tests/analyze_tests.py`.
+1. Open `.agents/skills/analyze-tests/analyze_tests.py`.
 2. Replace the `tests` list with the candidate inline forms (one string per test,
    written as it would appear on a single line).
 3. Adjust `indent` to match the nesting level (4 spaces per `describe` level).
 4. Run:
 
 ```bash
-python3 .github/skills/analyze_tests/analyze_tests.py
+python3 .agents/skills/analyze-tests/analyze_tests.py
 ```
+
+The script reads the threshold from the repository root formatter configuration
+(`fmt.printWidth` in the root `vite.config.ts`, or `printWidth` in `.prettierrc.yml`)
+and falls back to `80`.
 
 ## Output
 
@@ -29,8 +33,8 @@ Each line shows the total character count, a `SINGLE`/`MULTI` mark, and a previe
 the test string:
 
 ```
- 69 [SINGLE]: test('#02 => is defined', () => expect(scheduler).toBeDefined(
- 89 [MULTI ]: test('#02 => initial status is "idle"', () => expect(scheduler.
+ 69 [SINGLE] (printWidth 85): test('#02 => is defined', () => expect(scheduler).
+ 89 [MULTI ] (printWidth 85): test('#02 => initial status is "idle"', () => exp
 ```
 
 ## Decision rule
@@ -38,9 +42,10 @@ the test string:
 | Mark     | Format to use                                                                           |
 | -------- | --------------------------------------------------------------------------------------- |
 | `SINGLE` | `test('...', () => expect(...));` on one line — no blank line with an adjacent `SINGLE` |
-| `MULTI`  | `() => {` block form — exactly one blank line before **and** after                      |
+| `MULTI`  | `() => { … }` block form — exactly one blank line before **and** after                  |
 
-A test is `SINGLE` when `len(indent + inline_form) <= 75`.
+A test is `SINGLE` when `len(indent + inline_form) <= printWidth`; otherwise it is
+`MULTI` and must use the block form.
 
 ## When to use
 

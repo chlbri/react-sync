@@ -1,1 +1,1 @@
-{ "packages": ["packages/core"] }
+{ "packages": ["packages/react-sync"] }

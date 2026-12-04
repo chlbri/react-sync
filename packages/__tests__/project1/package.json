@@ -14,6 +14,12 @@
   "devDependencies": {
     "@bemedev/dev-utils": "catalog:",
     "@bemedev/react-sync": "workspace:^",
+    "@testing-library/react": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "jsdom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   }
