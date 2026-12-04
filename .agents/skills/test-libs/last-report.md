@@ -1,8 +1,8 @@
 # Test libraries — last report
 
-Generated: 2026-12-04T05:54:56.821Z
+Generated: 2026-12-04T07:43:22.509Z
 
-Results directory: `/tmp/test-libs-lQlx3R`
+Results directory: `/tmp/test-libs-react-sync-20261204`
 
 **Summary:** 1 libraries · 1 PASS · 0 PASS_WITH_WARNINGS · 0 FAIL
 

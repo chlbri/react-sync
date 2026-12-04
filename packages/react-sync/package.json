@@ -1,6 +1,6 @@
 {
   "name": "@bemedev/react-sync",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Sync better in react",
   "keywords": [
     "hook",
@@ -38,6 +38,7 @@
   ],
   "type": "module",
   "main": "lib/index.js",
+  "module": "lib/index.js",
   "types": "lib/index.d.ts",
   "scripts": {
     "p-q": "pretty-quick",

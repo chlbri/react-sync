@@ -12,7 +12,7 @@ interpreters, …) can drive React state without unnecessary re-renders.
   React
 - Optional `isEqual` comparator to skip re-renders when the selection did not change
 - Supports client-only stores and server rendering (`getServerSnapshot`)
-- Ships ESM and type declarations
+- Ships an ESM build (`main` and `module` → `lib/index.js`) with type declarations
 
 ## Install
 
@@ -100,3 +100,7 @@ component when that value changes.
 - `getSnapshot`, `getServerSnapshot`, `selector` and `isEqual` are dependencies of an
   internal `useMemo`. Pass stable references (for example with `useCallback`) to
   avoid recreating the memoized selector on every render.
+- `getSnapshot` must return a cached reference that only changes when the store
+  actually changes, as required by `useSyncExternalStore`. Returning a fresh object
+  on every call causes an infinite render loop.
+- `selector` runs during render, so it should be pure and free of side effects.
