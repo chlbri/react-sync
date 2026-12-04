@@ -1,0 +1,4 @@
+{
+  "buildCommand": "vp run -r pack",
+  "packages": [{ "name": "@bemedev/react-sync", "dir": "packages/core" }]
+}

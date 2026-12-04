@@ -1,11 +1,11 @@
 ---
 name: update-docs
 description:
-  'Update CHANGELOG.md and README.md after a version upgrade. Use when:
-  bumping version, releasing a new version, documenting recent commits,
-  updating changelog, writing release notes. Compares package.json version
-  with last CHANGELOG entry, collects commits since last release, formats
-  entries with European dates in GMT/UTC, and stops before committing.'
+  'Update CHANGELOG.md and README.md after a version upgrade. Use when: bumping
+  version, releasing a new version, documenting recent commits, updating changelog,
+  writing release notes. Compares package.json version with last CHANGELOG entry,
+  collects commits since last release, formats entries with European dates in
+  GMT/UTC, and stops before committing.'
 argument-hint: 'Optional: target version (e.g. 1.7.0)'
 ---
 
@@ -27,13 +27,12 @@ cat package.json | grep '"version"'
 head -20 CHANGELOG.md | grep -E "^\#\# \*\*\[" | head -1
 ```
 
-- NB: If versions match (package.json vs last version inside CHANGELOG.md):
-  STOP !! - Documentation is already up to date.
+- NB: If versions match (package.json vs last version inside CHANGELOG.md): STOP !! -
+  Documentation is already up to date.
 
 ### Step 3: Check if version changed
 
-Compare the version from package.json with the last version in
-CHANGELOG.md.
+Compare the version from package.json with the last version in CHANGELOG.md.
 
 **If versions match: STOP** - Documentation is already up to date.
 
@@ -101,8 +100,7 @@ User will commit manually.
 
 - Date: DD/MM/YYYY (European format)
 - Time: HH:MM (24h format, **GMT/UTC timezone only**)
-- **IMPORTANT**: Always use GMT/UTC time for version timestamps in
-  CHANGELOG.md
+- **IMPORTANT**: Always use GMT/UTC time for version timestamps in CHANGELOG.md
 - English commit messages
 - French allowed in CHANGELOG details
 - Actions: Add, Fix, Remove, Update, Enhance, Refactor

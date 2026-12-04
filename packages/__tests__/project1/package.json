@@ -1,0 +1,20 @@
+{
+  "name": "project1",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "p-q": "pretty-quick",
+    "posttest": "vp fmt",
+    "rm:lib": "vp dlx rimraf ./lib",
+    "test:coverage": "vp test run",
+    "test": "vp run test:coverage --no-coverage",
+    "test:only": "vp run test",
+    "test:watch": "vp test"
+  },
+  "devDependencies": {
+    "@bemedev/dev-utils": "catalog:",
+    "@bemedev/react-sync": "workspace:^",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

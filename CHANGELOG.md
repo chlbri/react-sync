@@ -6,7 +6,8 @@
 </summary>
 
 - Refactor `.husky/pre-commit`: replace `pnpm run ci` with `git add .` placeholder
-- Add `.husky/commit-msg` hook: skip CI tests when `_NO_CI` is detected in commit message
+- Add `.husky/commit-msg` hook: skip CI tests when `_NO_CI` is detected in commit
+  message
 - Add `.vscode/settings.json` and `.vscode/tasks.json` workspace configuration
 
 </details>
@@ -27,10 +28,10 @@
 - Add Copilot instructions and commit message editor configuration
 - Add GitHub skills: `analyze-branches`, `update-docs`
 - Add `pnpm-workspace.yaml` and update `pnpm-lock.yaml`
-- Update `tsconfig.json` to support TypeScript 6.x
-  (`moduleResolution: Bundler`, `isolatedModules`, etc.)
-- Update `package.json`: new scripts, `size-limit`, engines `>=24`,
-  peer/dev dependencies refresh
+- Update `tsconfig.json` to support TypeScript 6.x (`moduleResolution: Bundler`,
+  `isolatedModules`, etc.)
+- Update `package.json`: new scripts, `size-limit`, engines `>=24`, peer/dev
+  dependencies refresh
 - Fix `src/hook.ts` and `src/index.ts` for updated import paths
 - <u>Test coverage **_100%_**</u>
 

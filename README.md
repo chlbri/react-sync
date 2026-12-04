@@ -13,16 +13,14 @@ import type {
   StateFrom,
   Typestate,
 } from 'xstate';
+
 import { useSync } from '../hook';
 import { defaultCompare, defaultSelector, getSnapShot } from './utils';
 
 export default function useSelector<
   TContext extends object,
   TEvents extends EventObject = EventObject,
-  TTypestate extends Typestate<TContext> = {
-    value: any;
-    context: TContext;
-  },
+  TTypestate extends Typestate<TContext> = { value: any; context: TContext },
   T = State<TContext, TEvents, any, TTypestate>,
 >(
   service: Interpreter<TContext, any, TEvents, TTypestate, any>,
@@ -51,10 +49,7 @@ export default function useSelector<
   );
 
   const boundGetSnapshot = useCallback(() => {
-    return getSnapShot<TContext, TEvents, TTypestate>(
-      service,
-      initialStateCacheRef,
-    );
+    return getSnapShot<TContext, TEvents, TTypestate>(service, initialStateCacheRef);
   }, [service]);
   // #endregion
 

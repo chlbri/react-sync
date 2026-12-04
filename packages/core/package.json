@@ -1,0 +1,73 @@
+{
+  "name": "@bemedev/react-sync",
+  "version": "1.0.0",
+  "description": "Sync better in react",
+  "keywords": [
+    "state",
+    "library",
+    "react",
+    "hook",
+    "store"
+  ],
+  "author": {
+    "name": "chlbri",
+    "email": "bri_lvi@icloud.com",
+    "url": "https://bemedev.vercel.app"
+  },
+  "maintainers": [
+    {
+      "email": "bri_lvi@icloud.com",
+      "name": "chlbri",
+      "url": "https://bemedev.vercel.app"
+    }
+  ],
+  "contributors": [
+    {
+      "email": "bri_lvi@icloud.com",
+      "name": "chlbri",
+      "url": "https://bemedev.vercel.app"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chlbri/react-sync"
+  },
+  "files": [
+    "lib",
+    "package.json"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "module": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "p-q": "pretty-quick",
+    "posttest": "vp fmt",
+    "pretest": "vp run pack",
+    "rm:lib": "vp dlx rimraf ./lib",
+    "publish:first": "vp run pretest && pnpm publish --access public --no-git-checks",
+    "test:coverage": "vp test run",
+    "test": "vp run test:coverage --no-coverage",
+    "test:only": "vp run test",
+    "test:watch": "vp test"
+  },
+  "peerDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@bemedev/dev-utils": "catalog:",
+    "@bemedev/x-matches": "catalog:",
+    "@size-limit/file": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "jsdom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "size-limit": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:",
+    "xstate": "catalog:"
+  }
+}
